@@ -1,5 +1,12 @@
 # RikoVM
 
+[![Tests](https://img.shields.io/badge/tests-167%20passing-2ea44f)](https://github.com/pawanriko/Riko-VM)
+![Python](https://img.shields.io/badge/python-3.x-3776AB)
+![Top language](https://img.shields.io/github/languages/top/pawanriko/Riko-VM)
+![Stars](https://img.shields.io/github/stars/pawanriko/Riko-VM?style=social)
+
+[![My Skills](https://skillicons.dev/icons?i=python)](https://skillicons.dev)
+
 A software virtual computer: a simulated 16-bit CPU with registers,
 flags, 64 KiB of memory, a custom instruction set, and a
 fetch-decode-execute loop. Programs are written in RikoVM assembly,
@@ -8,6 +15,26 @@ by the virtual CPU — with a debugger to watch every step.
 
 Built to understand how a computer actually executes programs. Not an
 OS, not a hypervisor, not a wrapper around QEMU.
+
+## How it works
+
+```mermaid
+flowchart LR
+    ASM[".rka assembly"] -->|assembler| IMG[".rkp image (RKP1)"]
+    IMG -->|loader| MEM["64 KiB memory"]
+    MEM --> CPU["CPU: fetch → decode → execute"]
+    CPU --> MEM
+    CPU -->|HALT| Done([Result in registers])
+```
+
+```mermaid
+flowchart TD
+    Fetch[Fetch instruction at PC] --> Decode[Decode bytes → Instruction]
+    Decode --> Execute[Execute handler]
+    Execute --> Flags[Update Z / C / N / V flags]
+    Flags --> Next[PC = next instruction]
+    Next --> Fetch
+```
 
 ## Status
 
