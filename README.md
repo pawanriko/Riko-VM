@@ -16,25 +16,23 @@ by the virtual CPU — with a debugger to watch every step.
 Built to understand how a computer actually executes programs. Not an
 OS, not a hypervisor, not a wrapper around QEMU.
 
+<p align="center">
+  <img src=".github/images/animated-header.svg" alt="RikoVM animated banner — CPU chip with pulsing core" width="100%" />
+</p>
+
+<p align="center">
+  <img src=".github/images/typing.svg" alt="Rotating taglines: a simulated 16-bit CPU — fetch decode execute in a loop — 26 instructions proven by trace" width="620" />
+</p>
+
 ## How it works
 
-```mermaid
-flowchart LR
-    ASM[".rka assembly"] -->|assembler| IMG[".rkp image (RKP1)"]
-    IMG -->|loader| MEM["64 KiB memory"]
-    MEM --> CPU["CPU: fetch → decode → execute"]
-    CPU --> MEM
-    CPU -->|HALT| Done([Result in registers])
-```
+<p align="center">
+  <img src=".github/images/workflow.svg" alt="Animated RikoVM workflow: write .rka assembly, assemble to RKP1 image, load into 64 KiB memory, fetch, execute, halt with result in registers — packets travel along the flow" width="100%" />
+</p>
 
-```mermaid
-flowchart TD
-    Fetch[Fetch instruction at PC] --> Decode[Decode bytes → Instruction]
-    Decode --> Execute[Execute handler]
-    Execute --> Flags[Update Z / C / N / V flags]
-    Flags --> Next[PC = next instruction]
-    Next --> Fetch
-```
+<p align="center">
+  <img src=".github/images/demo.svg" alt="Animated terminal demo cycling assemble, load into memory, CPU fetch-decode-execute cycle, and trace result R3 equals 12" width="100%" />
+</p>
 
 ## Status
 
